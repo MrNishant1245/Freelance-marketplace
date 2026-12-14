@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { popularCategoryList, resolveCategorySlug } from '../data/categoryData';
 import toast from 'react-hot-toast';
 
 // ── Auto-Suggestions Master Dataset ──────────────────────────────────────────
@@ -20,12 +21,14 @@ const ALL_SUGGESTIONS = [
   { title: 'Video Editor & Animator', type: 'Skill', category: 'Media & Video', icon: '🎬', sub: 'Premiere Pro, After Effects, Motion Graphics' },
 
   // Categories
-  { title: 'Web Development', type: 'Category', category: 'Web Development', icon: '🌐', sub: '12,400+ Vouched Web Developers & Projects' },
-  { title: 'Mobile Apps', type: 'Category', category: 'Mobile Apps', icon: '📲', sub: '8,200+ Vouched App Developers & Projects' },
-  { title: 'AI & Machine Learning', type: 'Category', category: 'AI & Machine Learning', icon: '🤖', sub: '5,100+ AI Specialists & Data Scientists' },
-  { title: 'Graphic Design', type: 'Category', category: 'Graphic Design', icon: '🖼️', sub: '9,800+ Creative Designers & Brand Experts' },
-  { title: 'Content Writing', type: 'Category', category: 'Content Writing', icon: '📝', sub: '6,400+ Copywriters & Content Strategists' },
-  { title: 'Digital Marketing', type: 'Category', category: 'Digital Marketing', icon: '🚀', sub: '4,900+ Growth Hackers & Marketers' },
+  { title: 'Web Development', type: 'Category', category: 'Web Development', icon: '🌐', sub: '3,450+ Vouched Web Developers & Projects' },
+  { title: 'App Development', type: 'Category', category: 'App Development', icon: '📲', sub: '2,850+ Vouched App Developers & Projects' },
+  { title: 'AI & Machine Learning', type: 'Category', category: 'AI & Machine Learning', icon: '🤖', sub: '1,250+ AI Specialists & Data Scientists' },
+  { title: 'Graphic Design', type: 'Category', category: 'Graphic Design', icon: '🖼️', sub: '2,130+ Creative Designers & Brand Experts' },
+  { title: 'Content Writing', type: 'Category', category: 'Content Writing', icon: '📝', sub: '3,120+ Copywriters & Content Strategists' },
+  { title: 'Digital Marketing', type: 'Category', category: 'Digital Marketing', icon: '🚀', sub: '2,220+ Growth Hackers & Marketers' },
+  { title: 'Cloud & DevOps', type: 'Category', category: 'Cloud & DevOps', icon: '☁️', sub: '1,620+ Cloud Architects & DevOps Engineers' },
+  { title: 'Cyber Security', type: 'Category', category: 'Cyber Security', icon: '🛡️', sub: '1,150+ Security Consultants & Auditors' },
 ];
 
 // ── SVG Icon Helper ──────────────────────────────────────────────────────────
@@ -58,6 +61,7 @@ const Icon = ({ name, size = 20, color = 'currentColor' }) => {
 
 const LandingPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isAuthenticated, user } = useAuth();
   
   const [searchQuery, setSearchQuery] = useState('');
@@ -66,6 +70,17 @@ const LandingPage = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchContainerRef = useRef(null);
+
+  // Scroll smoothly when navigating to a hash section like /#categories
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace('#', '');
+      const el = document.getElementById(targetId);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60);
+      }
+    }
+  }, [location.hash]);
 
   // Click outside & Escape key listeners to close suggestions popup
   useEffect(() => {
@@ -103,16 +118,20 @@ const LandingPage = () => {
 
   const handleSelectSuggestion = (item) => {
     setSearchQuery(item.title);
-    if (['Web Development', 'Mobile Apps', 'AI & Machine Learning', 'Graphic Design', 'Content Writing', 'Digital Marketing'].includes(item.category)) {
+    const matchedSlug = resolveCategorySlug(item.category || item.title);
+    if (matchedSlug) {
       setSelectedCategory(item.category);
     }
     setShowSuggestions(false);
-    toast.success(`Selected suggestion: "${item.title}"`, { icon: '✨' });
-    if (isAuthenticated) {
-      navigate(user?.role === 'freelancer' ? '/freelancer/dashboard' : '/dashboard');
-    } else {
-      navigate('/login');
+    if (item.type === 'Category' && matchedSlug) {
+      navigate(`/categories/${matchedSlug}`);
+      return;
     }
+    if (matchedSlug) {
+      navigate(`/categories/${matchedSlug}?q=${encodeURIComponent(item.title)}`);
+      return;
+    }
+    navigate(`/categories?q=${encodeURIComponent(item.title)}`);
   };
 
   // ── Dynamic Font Injection ──
@@ -144,15 +163,21 @@ const LandingPage = () => {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    if (!searchQuery.trim()) {
-      toast.error('Please enter a skill, service, or keyword to search!');
+    const trimmed = searchQuery.trim();
+    const catSlug = selectedCategory !== 'All Categories' ? resolveCategorySlug(selectedCategory) : null;
+
+    if (!trimmed && !catSlug) {
+      toast.error('Please enter a skill, service, or select a category!');
       return;
     }
-    toast.success(`Searching for "${searchQuery}" in ${selectedCategory}...`, { icon: '🔍' });
-    if (isAuthenticated) {
-      navigate(user?.role === 'freelancer' ? '/freelancer/dashboard' : '/dashboard');
+
+    setShowSuggestions(false);
+    if (catSlug && !trimmed) {
+      navigate(`/categories/${catSlug}`);
+    } else if (catSlug) {
+      navigate(`/categories/${catSlug}?q=${encodeURIComponent(trimmed)}`);
     } else {
-      navigate('/login');
+      navigate(`/categories?q=${encodeURIComponent(trimmed)}`);
     }
   };
 
@@ -519,11 +544,15 @@ const LandingPage = () => {
               >
                 <option>All Categories</option>
                 <option>Web Development</option>
-                <option>Mobile Apps</option>
+                <option>App Development</option>
                 <option>AI & Machine Learning</option>
                 <option>Graphic Design</option>
                 <option>Content Writing</option>
                 <option>Digital Marketing</option>
+                <option>Cloud & DevOps</option>
+                <option>Cyber Security</option>
+                <option>Video Editing</option>
+                <option>UI/UX Design</option>
               </select>
 
               <button
@@ -680,7 +709,7 @@ const LandingPage = () => {
             </p>
           </div>
           <button 
-            onClick={() => handleNavAction('find-freelancers')}
+            onClick={() => navigate('/categories')}
             style={{ background: 'none', border: 'none', color: '#06b6d4', fontWeight: 700, fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}
           >
             View All Categories <Icon name="arrowRight" size={16} color="#06b6d4" />
@@ -688,20 +717,19 @@ const LandingPage = () => {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
-          {[
-            { icon: 'code', title: 'Web Development', count: '3,450+ Freelancers' },
-            { icon: 'mobile', title: 'App Development', count: '2,850+ Freelancers' },
-            { icon: 'brain', title: 'AI & Machine Learning', count: '1,250+ Freelancers' },
-            { icon: 'palette', title: 'Graphic Design', count: '2,130+ Freelancers' },
-            { icon: 'edit', title: 'Content Writing', count: '3,120+ Freelancers' },
-            { icon: 'chart', title: 'Digital Marketing', count: '2,220+ Freelancers' },
-            { icon: 'cloud', title: 'Cloud & DevOps', count: '1,620+ Freelancers' },
-            { icon: 'lockShield', title: 'Cyber Security', count: '1,150+ Freelancers' },
-          ].map((cat, idx) => (
+          {popularCategoryList.map((cat) => (
             <div 
-              key={idx}
+              key={cat.slug}
+              role="button"
+              tabIndex={0}
               className="fh-card-hover"
-              onClick={() => handleNavAction('find-freelancers')}
+              onClick={() => navigate(`/categories/${cat.slug}`)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  navigate(`/categories/${cat.slug}`);
+                }
+              }}
               style={{
                 background: '#ffffff',
                 border: '1px solid #e2e8f0',
@@ -714,9 +742,9 @@ const LandingPage = () => {
                 <Icon name={cat.icon} size={22} />
               </div>
               <h3 className="fh-heading" style={{ fontSize: 16.5, fontWeight: 700, color: '#0f172a', margin: '0 0 4px' }}>
-                {cat.title}
+                {cat.displayTitle}
               </h3>
-              <p style={{ fontSize: 12.5, color: '#64748b', margin: '0 0 16px' }}>{cat.count}</p>
+              <p style={{ fontSize: 12.5, color: '#64748b', margin: '0 0 16px' }}>{cat.popularCount}</p>
               <div style={{ fontSize: 13, fontWeight: 700, color: '#06b6d4', display: 'flex', alignItems: 'center', gap: 4 }}>
                 Explore <Icon name="arrowRight" size={14} color="#06b6d4" />
               </div>

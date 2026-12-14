@@ -1,6 +1,14 @@
 export const categoryData = {
   'web-development': {
+    slug: 'web-development',
+    icon: 'code',
     title: 'Web Development',
+    displayTitle: 'Web Development',
+    popularCount: '3,450+ Freelancers',
+    jobCategory: 'Web Development',
+    domainGroup: 'Tech & Engineering',
+    summary: 'Full-stack web apps, SaaS platforms, e-commerce stores, and high-converting landing pages.',
+    keywords: ['web', 'react', 'node', 'next', 'angular', 'vue', 'php', 'laravel', 'wordpress', 'mern', 'mean', 'frontend', 'backend', 'full stack'],
     heroTitle: 'Become a Professional Web Developer',
     heroSubtitle: 'Hire Top Web Developers for Your Business',
     rating: '4.9 Rating',
@@ -45,7 +53,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top Web Developers Today'
   },
   'app-development': {
+    slug: 'app-development',
+    icon: 'mobile',
     title: 'App Development',
+    displayTitle: 'App Development',
+    popularCount: '2,850+ Freelancers',
+    jobCategory: 'Mobile Apps',
+    domainGroup: 'Tech & Engineering',
+    summary: 'Native iOS & Android apps, Flutter cross-platform builds, and React Native mobile products.',
+    keywords: ['app', 'mobile', 'flutter', 'react native', 'swift', 'kotlin', 'ios', 'android', 'dart'],
     heroTitle: 'Build Android & iOS Apps',
     heroSubtitle: 'Hire Top App Developers for Your Project',
     rating: '4.8 Rating',
@@ -88,7 +104,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top App Developers Today'
   },
   'ai-ml': {
-    title: 'AI & ML',
+    slug: 'ai-ml',
+    icon: 'brain',
+    title: 'AI & Machine Learning',
+    displayTitle: 'AI & Machine Learning',
+    popularCount: '1,250+ Freelancers',
+    jobCategory: 'Data Science',
+    domainGroup: 'AI & Data',
+    summary: 'LLM integrations, RAG chatbots, computer vision models, NLP pipelines, and predictive ML.',
+    keywords: ['ai', 'ml', 'machine learning', 'deep learning', 'llm', 'pytorch', 'tensorflow', 'nlp', 'langchain', 'openai', 'data science', 'computer vision'],
     heroTitle: 'Hire AI Engineers',
     heroSubtitle: 'Build Smart AI Apps and Large Language Models',
     rating: '4.9 Rating',
@@ -129,7 +153,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top AI Developers Today'
   },
   'graphic-design': {
+    slug: 'graphic-design',
+    icon: 'palette',
     title: 'Graphic Design',
+    displayTitle: 'Graphic Design',
+    popularCount: '2,130+ Freelancers',
+    jobCategory: 'Design & UI/UX',
+    domainGroup: 'Design & Creative',
+    summary: 'Brand identity systems, custom logos, marketing banners, packaging, and vector illustrations.',
+    keywords: ['graphic', 'design', 'logo', 'branding', 'photoshop', 'illustrator', 'indesign', 'poster', 'banner', 'illustration'],
     heroTitle: 'Hire Top Graphic Designers',
     heroSubtitle: 'Stunning Designs & Branding Mockups',
     rating: '4.7 Rating',
@@ -166,7 +198,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top Graphic Designers Today'
   },
   'content-writing': {
+    slug: 'content-writing',
+    icon: 'edit',
     title: 'Content Writing',
+    displayTitle: 'Content Writing',
+    popularCount: '3,120+ Freelancers',
+    jobCategory: 'Content Writing',
+    domainGroup: 'Writing & Marketing',
+    summary: 'SEO-driven articles, technical documentation, SaaS copywriting, blogs, and product storytelling.',
+    keywords: ['content', 'writing', 'writer', 'seo', 'copywriting', 'blog', 'technical writing', 'ghost writing'],
     heroTitle: 'Hire Top Content Writers',
     heroSubtitle: 'SEO Optimized Articles & Copywriting',
     rating: '4.8 Rating',
@@ -200,7 +240,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top Content Writers Today'
   },
   'video-editing': {
+    slug: 'video-editing',
+    icon: 'video',
     title: 'Video Editing',
+    displayTitle: 'Video Editing',
+    popularCount: '1,150+ Freelancers',
+    jobCategory: 'Video & Animation',
+    domainGroup: 'Design & Creative',
+    summary: 'YouTube edits, short-form reels, motion graphics, color grading, and VFX post-production.',
+    keywords: ['video', 'editing', 'premiere', 'after effects', 'davinci', 'vfx', 'reels', 'motion graphics', 'animation'],
     heroTitle: 'Hire Professional Video Editors',
     heroSubtitle: 'Sleek Reels, Motion Graphics, & VFX',
     rating: '4.8 Rating',
@@ -234,7 +282,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top Video Editors Today'
   },
   'digital-marketing': {
+    slug: 'digital-marketing',
+    icon: 'chart',
     title: 'Digital Marketing',
+    displayTitle: 'Digital Marketing',
+    popularCount: '2,220+ Freelancers',
+    jobCategory: 'Marketing & SEO',
+    domainGroup: 'Writing & Marketing',
+    summary: 'Performance ads, technical SEO, social media growth campaigns, and conversion funnels.',
+    keywords: ['marketing', 'seo', 'sem', 'google ads', 'facebook ads', 'instagram', 'email marketing', 'analytics', 'growth'],
     heroTitle: 'Hire Top Marketers',
     heroSubtitle: 'Drive Traffic and Brand Conversions',
     rating: '4.6 Rating',
@@ -268,7 +324,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top Marketers Today'
   },
   'ui-ux': {
-    title: 'UI/UX',
+    slug: 'ui-ux',
+    icon: 'palette',
+    title: 'UI/UX Design',
+    displayTitle: 'UI/UX Design',
+    popularCount: '1,980+ Freelancers',
+    jobCategory: 'Design & UI/UX',
+    domainGroup: 'Design & Creative',
+    summary: 'Interactive Figma prototypes, SaaS design systems, wireframes, and usability audits.',
+    keywords: ['ui', 'ux', 'figma', 'adobe xd', 'wireframe', 'prototype', 'design system', 'product design'],
     heroTitle: 'Hire UI/UX Designers',
     heroSubtitle: 'User-centric Dashboards and Mobile Prototypes',
     rating: '4.9 Rating',
@@ -302,7 +366,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top UI UX Designers Today'
   },
   'cloud': {
-    title: 'Cloud',
+    slug: 'cloud',
+    icon: 'cloud',
+    title: 'Cloud & DevOps',
+    displayTitle: 'Cloud & DevOps',
+    popularCount: '1,620+ Freelancers',
+    jobCategory: 'DevOps & Cloud',
+    domainGroup: 'Cloud & Security',
+    summary: 'AWS/Azure/GCP architecture, Kubernetes clusters, Dockerization, Terraform, and CI/CD pipelines.',
+    keywords: ['cloud', 'devops', 'aws', 'azure', 'gcp', 'docker', 'kubernetes', 'terraform', 'ci/cd', 'jenkins'],
     heroTitle: 'Hire Cloud Architects',
     heroSubtitle: 'Scalable DevOps Pipelines and Cloud Deployments',
     rating: '4.8 Rating',
@@ -336,7 +408,15 @@ export const categoryData = {
     ctaSubtitle: 'Hire Top Cloud Architects Today'
   },
   'cyber-security': {
+    slug: 'cyber-security',
+    icon: 'lockShield',
     title: 'Cyber Security',
+    displayTitle: 'Cyber Security',
+    popularCount: '1,150+ Freelancers',
+    jobCategory: 'DevOps & Cloud',
+    domainGroup: 'Cloud & Security',
+    summary: 'Penetration testing, OWASP security audits, SOC monitoring, and secure code reviews.',
+    keywords: ['security', 'cyber', 'pen testing', 'owasp', 'soc', 'ethical hacking', 'burp suite', 'network security'],
     heroTitle: 'Hire Security Consultants',
     heroSubtitle: 'Penetration Testing & Secure Code Audits',
     rating: '4.9 Rating',
@@ -369,4 +449,69 @@ export const categoryData = {
     ctaTitle: 'Is your application secure?',
     ctaSubtitle: 'Hire Top Security Consultants Today'
   }
+};
+
+export const POPULAR_CATEGORY_SLUGS = [
+  'web-development',
+  'app-development',
+  'ai-ml',
+  'graphic-design',
+  'content-writing',
+  'digital-marketing',
+  'cloud',
+  'cyber-security',
+];
+
+export const popularCategoryList = POPULAR_CATEGORY_SLUGS.map((slug) => categoryData[slug]);
+
+export const allCategoryList = Object.values(categoryData);
+
+export const resolveCategorySlug = (labelOrSlug) => {
+  if (!labelOrSlug) return null;
+  const normalized = labelOrSlug.trim().toLowerCase();
+  if (categoryData[normalized]) return normalized;
+
+  const aliases = {
+    'web development': 'web-development',
+    'app development': 'app-development',
+    'mobile apps': 'app-development',
+    'mobile app development': 'app-development',
+    'ai & machine learning': 'ai-ml',
+    'ai & ml': 'ai-ml',
+    'data science': 'ai-ml',
+    'graphic design': 'graphic-design',
+    'content writing': 'content-writing',
+    'video editing': 'video-editing',
+    'video & animation': 'video-editing',
+    'digital marketing': 'digital-marketing',
+    'marketing & seo': 'digital-marketing',
+    'ui/ux': 'ui-ux',
+    'ui/ux design': 'ui-ux',
+    'design & ui/ux': 'ui-ux',
+    'cloud': 'cloud',
+    'cloud & devops': 'cloud',
+    'devops & cloud': 'cloud',
+    'cyber security': 'cyber-security',
+    'cybersecurity': 'cyber-security',
+    'it & security': 'cyber-security',
+  };
+
+  if (aliases[normalized]) return aliases[normalized];
+
+  const found = allCategoryList.find(
+    (cat) =>
+      cat.title.toLowerCase() === normalized ||
+      cat.displayTitle.toLowerCase() === normalized ||
+      cat.jobCategory.toLowerCase() === normalized
+  );
+  return found ? found.slug : null;
+};
+
+export const matchesCategory = (itemTextArray = [], categoryObj) => {
+  if (!categoryObj) return false;
+  const combined = itemTextArray.filter(Boolean).join(' ').toLowerCase();
+  if (!combined) return false;
+  if (categoryObj.jobCategory && combined.includes(categoryObj.jobCategory.toLowerCase())) return true;
+  if (categoryObj.title && combined.includes(categoryObj.title.toLowerCase())) return true;
+  return (categoryObj.keywords || []).some((kw) => combined.includes(kw.toLowerCase()));
 };

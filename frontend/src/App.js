@@ -23,6 +23,7 @@ import ProfilePage           from './pages/ProfilePage';
 import PaymentPage           from './pages/PaymentPage';
 import { getSocket }         from './utils/socket';
 import { tokenStorage }      from './utils/tokenStorage';
+import CategoriesPage        from './pages/CategoriesPage';
 import CategoryLandingPage   from './pages/CategoryLandingPage';
 import LandingPage           from './pages/LandingPage';
 
@@ -275,6 +276,7 @@ const App = () => (
         {/* ── Public ── */}
         <Route path="/verify-email/:token" element={<VerifyEmailPage />} />
         <Route path="/resend-verification" element={<ResendVerificationPage />} />
+        <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/categories/:categorySlug" element={<CategoryLandingPage />} />
 
         {/* ── Client Routes ── */}

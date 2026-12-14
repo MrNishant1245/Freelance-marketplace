@@ -28,7 +28,7 @@ api.interceptors.response.use(
   async (error) => {
     const original = error.config;
 
-    if (error.response?.status === 401 && !original._retry) {
+    if (error.response?.status === 401 && !original._retry && !original._skipAuthRedirect) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           refreshQueue.push({ resolve, reject });
@@ -95,7 +95,7 @@ export const authAPI = {
 // ─── Profile API ──────────────────────────────────────────────────────────────
 export const profileAPI = {
   getProfile:             (userId)       => api.get(`/profile/${userId}`),
-  getFreelancersList:     ()             => api.get('/profile/list/freelancers'),
+  getFreelancersList:     (config)       => api.get('/profile/list/freelancers', config),
   updateProfile:          (data)         => api.put('/profile', data),
   updateFreelancerProfile:(data)         => api.put('/profile/freelancer', data),
   updateClientProfile:    (data)         => api.put('/profile/client', data),
@@ -109,7 +109,7 @@ export const profileAPI = {
 
 // ─── Job API ──────────────────────────────────────────────────────────────────
 export const jobAPI = {
-  getJobs:              (params)           => api.get('/jobs', { params }),
+  getJobs:              (params, config)   => api.get('/jobs', { params, ...config }),
   getJobById:           (id)               => api.get(`/jobs/${id}`),
   createJob:            (data)             => api.post('/jobs', data),
   getMyPostedJobs:      ()                 => api.get('/jobs/my/posted'),
